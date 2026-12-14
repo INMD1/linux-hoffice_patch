@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# postinst
+
+set -e
+
+# 이전 버전이 만든 nimf 입력기 링크 정리: 시스템 nimf 플러그인은 Qt 5.15용이라
+# 번들 Qt 5.11.3이 로드하지 못하며, nimf가 없으면 깨진 링크로 남는다.
+rm -f /opt/hnc/hoffice11/Bin/qt/plugins/platforminputcontexts/libqt5im-nimf.so
+
+if [ "$1" = "configure" ]; then
+    command -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true
+    command -v update-mime-database >/dev/null && update-mime-database /usr/share/mime || true
+    command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t /usr/share/icons/hicolor || true
+fi
